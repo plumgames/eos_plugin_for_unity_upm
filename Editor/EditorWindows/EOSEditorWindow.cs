@@ -352,10 +352,10 @@ namespace PlayEveryWare.EpicOnlineServices.Editor.Windows
         {
             get
             {
-                return from field in GetType().GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
-                    let attribute = field.GetCustomAttribute<RetainPreference>()
+                return from @field in GetType().GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
+                    let attribute = @field.GetCustomAttribute<RetainPreference>()
                     where attribute != null
-                    select (Field: field, KeyInfo: ((RetainPreference)attribute).Key);
+                    select (Field: @field, Key: attribute.Key);
             }
         }
 
